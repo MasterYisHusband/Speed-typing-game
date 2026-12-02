@@ -34,8 +34,6 @@ function handleInput(value: string) {
   userInput.value = value
   checkWord()
 }
-
-console.log('App progress:', progress)
 </script>
 
 <template>

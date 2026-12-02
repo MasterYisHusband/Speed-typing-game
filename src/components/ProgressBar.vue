@@ -5,10 +5,12 @@ const props = defineProps<{
   progress: number
 }>()
 
+const clamped = computed(() => Math.min(100, Math.max(0, props.progress)))
+
 const color = computed(() => {
-  if (props.progress < 50) return '#4caf50'
-  if (props.progress < 80) return '#ffc107'
-  return '#f44336'
+  if (props.progress < 50) return '#ffc107'
+  if (props.progress < 20) return '#f44336'
+  return '#4caf50'
 })
 </script>
 
@@ -25,6 +27,8 @@ const color = computed(() => {
   background-color: #e0e0e0;
   border-radius: 4px;
   overflow: hidden;
+  display: flex;
+  justify-content: flex-end;
 }
 
 .progress-bar-fill {

@@ -52,6 +52,11 @@ export function useTypingGame() {
 
   const { countdown, timeLeft, startCountdown, startTimer, stopTimer } = useGameTimer(testDuration)
 
+  const progress = computed(() => {
+    if (testDuration.value === 0) return 0
+    return (timeLeft.value / testDuration.value) * 100
+  })
+
   function finishGame(elapsedTime: number) {
     finishStats(elapsedTime)
     timeLeft.value = testDuration.value
@@ -121,11 +126,6 @@ export function useTypingGame() {
     }
   })
 
-  const progress = computed(() => {
-    if (testDuration.value === 0) return 0
-    return ((testDuration.value - timeLeft.value) / testDuration.value) * 100
-  })
-
   return {
     currentWord,
     userInput,
@@ -147,5 +147,6 @@ export function useTypingGame() {
     selectedMode,
     showEasterEgg,
     showGameOver,
+    progress,
   }
 }

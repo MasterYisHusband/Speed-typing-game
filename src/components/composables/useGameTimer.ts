@@ -35,8 +35,6 @@ export function useGameTimer(testDuration: Ref<number>) {
   }
 
   return {
-    timer,
-    countdownTimer,
     countdown,
     timeLeft,
     startCountdown,

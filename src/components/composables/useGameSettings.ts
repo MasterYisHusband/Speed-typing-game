@@ -9,11 +9,11 @@ export function useGameSettings() {
 
   const testDuration = computed<number>(() => {
     if (selectedDifficulty.value === 'easy') {
-      return 180
-    } else if (selectedDifficulty.value === 'medium') {
       return 120
-    } else {
+    } else if (selectedDifficulty.value === 'medium') {
       return 60
+    } else {
+      return 30
     }
   })
 

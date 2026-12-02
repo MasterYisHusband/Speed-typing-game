@@ -28,7 +28,7 @@ const color = computed(() => {
   border-radius: 4px;
   overflow: hidden;
   display: flex;
-  justify-content: flex-end;
+  justify-content: flex-start;
 }
 
 .progress-bar-fill {

@@ -17,12 +17,10 @@ export function useGameContent(selectedDifficulty: Ref<Difficulty>, selectedMode
     if (selectedDifficulty.value === 'difficult') {
       wordLength = 10
     }
-    console.log('vor fetch')
 
     const response = await fetch(`https://random-word-api.herokuapp.com/word?length=${wordLength}`)
     const data = await response.json()
     currentWord.value = data[0]
-    console.log(currentWord.value)
   }
 
   async function getRandomText() {
@@ -53,9 +51,9 @@ export function useGameContent(selectedDifficulty: Ref<Difficulty>, selectedMode
     console.log('getRandomContent läuft')
     console.log('aktueller Mode:', selectedMode.value)
     if (selectedMode.value === 'word') {
-      getRandomWord()
+      await getRandomWord()
     } else {
-      getRandomText()
+      await getRandomText()
     }
   }
 

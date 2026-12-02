@@ -60,7 +60,6 @@ const emit = defineEmits<{
       <PhFire class="icon" :size="30" :weight="fireSize" />
       {{ streak }}
     </div>
-    <p>DEBUG: {{ progress }}</p>
     <ProgressBar :progress="progress" />
   </div>
 </template>
